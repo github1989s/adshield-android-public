@@ -16,3 +16,6 @@ local.properties
 *.keystore
 *.jks
 keystore.properties
+
+# Ready-to-install APKs are published here on purpose
+!releases/*.apk

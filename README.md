@@ -3,6 +3,17 @@
 An ad blocker for Android 9 and newer, with a built-in ad-free browser and YouTube playlists.
 Everything runs on the phone: no accounts, no servers, no tracking.
 
+## Download
+
+**[⬇ AdShield-v1.6.apk](releases/AdShield-v1.6.apk)** (Android 9 or newer)
+
+1. Open the link on your phone and tap **Download** (the ⋯ menu → Download, or "View raw").
+2. Open the downloaded file and tap **Install**. Allow "install unknown apps" if asked.
+3. If Play Protect warns you, tap **More details → Install anyway** (it warns because the
+   app is not from the Play Store).
+
+Older versions stay in the [`releases/`](releases/) folder.
+
 ## Features
 
 - **Blocks ads in all apps and browsers.** A local on-device "VPN" checks each website
