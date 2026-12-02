@@ -30,7 +30,7 @@
     // Same video you already started (resume after buffering, seeking, etc.)
     if (approved.get(v) === src) return;
     // You tapped just now, or it is the video continuing after an ad
-    if (now - lastTap < 3000 || now - lastAdSeen < 8000) {
+    if (now - lastTap < 3000 || now - lastAdSeen < 8000 || now - (window.__adshieldCmd || 0) < 3000) {
       approved.set(v, src);
       return;
     }

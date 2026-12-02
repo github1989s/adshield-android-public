@@ -76,4 +76,8 @@
     <string name="ok">OK</string>
     <string name="cancel">Cancel</string>
     <string name="queue_status">%1$s  ·  %2$d / %3$d</string>
+    <string name="media_prev">Previous</string>
+    <string name="media_next">Next</string>
+    <string name="media_play">Play</string>
+    <string name="media_pause">Pause</string>
 </resources>

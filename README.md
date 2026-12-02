@@ -5,7 +5,7 @@ Everything runs on the phone: no accounts, no servers, no tracking.
 
 ## Download
 
-**[⬇ AdShield-v1.6.apk](releases/AdShield-v1.6.apk)** (Android 9 or newer)
+**[⬇ AdShield-v1.7.apk](releases/AdShield-v1.7.apk)** (Android 9 or newer)
 
 1. Open the link on your phone and tap **Download** (the ⋯ menu → Download, or "View raw").
 2. Open the downloaded file and tap **Install**. Allow "install unknown apps" if asked.
@@ -21,7 +21,9 @@ Older versions stay in the [`releases/`](releases/) folder.
   ([StevenBlack hosts list](https://github.com/StevenBlack/hosts)). Only DNS lookups go
   through it; your other traffic is untouched.
 - **Ad-free browser.** Blocks ad servers on every site and removes YouTube video ads.
-- **Background play.** Videos keep playing with the screen off. Closing the app stops them.
+- **Background play.** Videos keep playing with the screen off until you close the app.
+  The lock screen shows the video name, picture and ⏮ ⏯ ⏭ controls. YouTube's
+  "Video paused. Continue watching?" popup is answered automatically.
 - **Autoplay control.** Next video plays automatically (can be switched off).
 - **My Playlists.** Save YouTube videos into playlists without signing in; play all or shuffle.
 - **Share → AdShield** from the YouTube app to watch a video without ads.

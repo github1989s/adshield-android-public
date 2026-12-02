@@ -84,6 +84,46 @@ public class BrowserActivity extends Activity {
     private final AtomicLong blockedHere = new AtomicLong();
     private static java.lang.ref.WeakReference<BrowserActivity> current;
 
+    /** Lock screen / notification buttons: play, pause, next, prev. */
+    static void mediaCommand(String cmd) {
+        BrowserActivity a = current != null ? current.get() : null;
+        if (a == null) return;
+        a.runOnUiThread(() -> a.handleMediaCommand(cmd));
+    }
+
+    private void handleMediaCommand(String cmd) {
+        String mark = "window.__adshieldCmd=Date.now();var v=document.querySelector('video');";
+        switch (cmd) {
+            case "play":
+                web.evaluateJavascript(mark + "if(v){v.play();}", null);
+                BackgroundPlayService.nowPlaying(null, null, true, null);
+                break;
+            case "pause":
+                web.evaluateJavascript(mark + "if(v){v.pause();}", null);
+                BackgroundPlayService.nowPlaying(null, null, false, null);
+                break;
+            case "next":
+                if (queueIds != null && queuePos < queueIds.size() - 1) {
+                    playQueueItem(queuePos + 1);
+                } else if (queueIds == null) {
+                    web.evaluateJavascript(mark + "if(window.__adshieldPlayNext){window.__adshieldPlayNext();}"
+                            + "else{var b=document.querySelector('.ytp-next-button');if(b)b.click();}", null);
+                }
+                break;
+            case "prev":
+                if (queueIds != null && queuePos > 0) {
+                    playQueueItem(queuePos - 1);
+                } else if (queueIds == null && web.canGoBack()) {
+                    web.goBack();
+                } else {
+                    web.evaluateJavascript(mark + "if(v){v.currentTime=0;v.play();}", null);
+                }
+                break;
+            default:
+                break;
+        }
+    }
+
     /** Called when AdShield is swiped away from Recent apps: stop all playback. */
     static void closeFromService() {
         BrowserActivity a = current != null ? current.get() : null;
@@ -112,7 +152,7 @@ public class BrowserActivity extends Activity {
 
         youtubeScript = readAsset("youtube_noads.js");
         backgroundScript = readAsset("background_play.js");
-        queueScript = readAsset("youtube_queue.js");
+        queueScript = readAsset("youtube_queue.js") + readAsset("youtube_keepalive.js");
         if (Prefs.blockAutoplay(this)) {
             autoplayScript = readAsset("autoplay_guard.js");
         } else {
@@ -153,7 +193,11 @@ public class BrowserActivity extends Activity {
                 // Only YouTube pages can send AdShield the single message "a video ended".
                 WebViewCompat.addWebMessageListener(web, "adshieldBridge", origins,
                         (view, message, sourceOrigin, isMainFrame, reply) -> {
-                            if (isMainFrame && "ended".equals(message.getData())) onVideoEnded();
+                            if (!isMainFrame) return;
+                            String m = message.getData();
+                            if ("ended".equals(m)) onVideoEnded();
+                            else if ("playing".equals(m)) BackgroundPlayService.nowPlaying(null, null, true, null);
+                            else if ("paused".equals(m)) BackgroundPlayService.nowPlaying(null, null, false, null);
                         });
             }
             // Keep videos playing with the screen off, on every website.
@@ -465,7 +509,26 @@ public class BrowserActivity extends Activity {
         }
     }
 
+    /** Sends the page / video name to the lock screen. */
+    private void reportTitle(String rawTitle) {
+        String url = web.getUrl();
+        if (url == null || url.startsWith("file:") || url.startsWith("about:")) return;
+        String host = Uri.parse(url).getHost();
+        boolean yt = isYouTube(host);
+        String t = rawTitle == null ? "" : rawTitle.replaceAll("\\s*-\\s*YouTube( Music)?\\s*$", "").trim();
+        if (t.isEmpty() || t.equalsIgnoreCase("YouTube")) return;
+        String sub = queueIds != null && queueName != null
+                ? queueName + "  ·  " + (queuePos + 1) + "/" + queueIds.size()
+                : (yt ? "YouTube · AdShield" : (host == null ? "AdShield" : host.replaceFirst("^(www|m)\\.", "")));
+        BackgroundPlayService.nowPlaying(t, sub, null, yt ? PlaylistStore.videoId(url) : null);
+    }
+
     private class Chrome extends WebChromeClient {
+        @Override
+        public void onReceivedTitle(WebView view, String t) {
+            reportTitle(t);
+        }
+
         @Override
         public void onProgressChanged(WebView view, int p) {
             progress.setProgress(p);
