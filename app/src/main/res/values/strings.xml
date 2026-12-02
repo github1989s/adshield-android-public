@@ -1,0 +1,79 @@
+<resources>
+    <string name="app_name">AdShield</string>
+    <string name="channel_name">Ad blocking status</string>
+    <string name="notif_title">AdShield is blocking ads</string>
+    <string name="notif_text">Ads and trackers are blocked in all apps</string>
+    <string name="stop">Stop</string>
+
+    <string name="status_on">Protected</string>
+    <string name="status_off">Not protected</string>
+    <string name="sub_on">Ads are being blocked in all apps and browsers</string>
+    <string name="sub_off">Tap the button to start blocking ads</string>
+    <string name="turn_on">TURN ON</string>
+    <string name="turn_off">TURN OFF</string>
+    <string name="blocked_label">Ads blocked</string>
+    <string name="total_label">Requests checked</string>
+    <string name="list_size">%1$s ad &amp; tracker domains in the block list</string>
+    <string name="recent_title">Recently blocked</string>
+    <string name="recent_empty">Nothing blocked yet. Turn on protection and use your apps.</string>
+    <string name="update">Update block list</string>
+    <string name="youtube">▶  YouTube without ads</string>
+    <string name="browser">🌐  Ad-free browser</string>
+    <string name="help">How it works</string>
+
+    <string name="updating">Downloading the latest block list…</string>
+    <string name="update_ok">Block list updated: %1$s domains</string>
+    <string name="update_fail">Could not update. Check your internet and try again.</string>
+    <string name="need_permission">AdShield needs this permission to block ads. Tap TURN ON and press OK.</string>
+    <string name="vpn_unsupported">This phone does not allow ad-blocking apps.</string>
+        <string name="close">Close</string>
+
+
+    <string name="help_title">How AdShield works</string>
+    <string name="help_message">AdShield checks every website address your apps try to reach. If the address belongs to an advertising or tracking company, AdShield blocks it, so the ad never loads.\n\n• It works in all apps, games and browsers.\n• The built-in "Ad-free browser" also removes YouTube video ads.\n• Everything happens on your phone. No data is sent to any server of ours.\n• Android shows a key 🔑 icon because AdShield uses Android\'s VPN feature to see these addresses. It is not a real VPN and does not change your location.\n\nWhat it cannot block:\n• Ads inside the YouTube app. Instead tap "YouTube without ads", or in the YouTube app tap Share → AdShield on a video.\n• Ads in Netflix or Hotstar ad plans: those ads are part of the video itself.\n\nIf an app stops working, turn AdShield off for a moment.\n\nTo keep it always on: Settings › Network › VPN › AdShield › turn on "Always-on VPN".</string>
+    <string name="pdns_title">Please turn off Private DNS</string>
+    <string name="pdns_message">Your phone\'s "Private DNS" setting is set to a custom address. It stops AdShield from working, and websites will not open while AdShield is on.\n\n1. Tap "Open settings".\n2. Find "Private DNS" (use the search bar in Settings if needed).\n3. Choose "Off".\n4. Come back and tap TURN ON.</string>
+    <string name="pdns_open">Open settings</string>
+    <string name="player_channel">Background video</string>
+    <string name="player_title">AdShield browser is open</string>
+    <string name="player_text">Videos keep playing with the screen off. Tap Close to stop.</string>
+    <string name="battery_title">Keep AdShield always on</string>
+    <string name="battery_message">Your phone\'s battery saver can stop AdShield when the screen turns off.\n\nOn the next screen, choose "Allow" so AdShield is not stopped.\n\nAlso recommended (names differ by phone):\n• Settings › Battery › Background power consumption (or App battery usage) › AdShield › Allow / No restrictions\n• Settings › Apps › AdShield › Battery › Unrestricted\n• Open Recent apps, long-press AdShield and tap the lock 🔒 icon.\n• Settings › Network › VPN › AdShield › Always-on VPN.</string>
+    <string name="battery_ok">Continue</string>
+    <string name="autoplay_switch">Stop videos playing by themselves\n<small>Off = next video plays automatically</small></string>
+    <string name="autoplay_on">Videos will only play when you tap them</string>
+    <string name="autoplay_off">Videos may play automatically again</string>
+    <string name="playlists_button">📃  My Playlists</string>
+    <string name="pl_title">My Playlists</string>
+    <string name="pl_new_button">＋  New playlist</string>
+    <string name="pl_new">New playlist</string>
+    <string name="pl_none">No playlists yet.\n\nTap "New playlist", or open a YouTube video in AdShield and tap the ＋ button at the top.</string>
+    <string name="pl_hint_longpress">Long-press a playlist to rename or delete it</string>
+    <string name="pl_rename">Rename</string>
+    <string name="pl_delete">Delete</string>
+    <string name="pl_delete_confirm">Delete the playlist "%1$s"? The videos stay on YouTube.</string>
+    <string name="pl_name_hint">Playlist name</string>
+    <string name="pl_play_all">▶  Play all</string>
+    <string name="pl_shuffle">🔀  Shuffle</string>
+    <string name="pl_add_link_button">＋  Add video by link</string>
+    <string name="pl_add_link">Add video by link</string>
+    <string name="pl_link_hint">Paste a YouTube link</string>
+    <string name="pl_bad_link">That doesn\'t look like a YouTube video link.</string>
+    <string name="pl_already">This video is already in the playlist.</string>
+    <string name="pl_added">Added to "%1$s"</string>
+    <string name="pl_default_title">YouTube video</string>
+    <string name="pl_videos_none">No videos yet.\n\nOpen a YouTube video in AdShield and tap ＋ at the top, or tap "Add video by link".</string>
+    <string name="pl_hint_video">Tap a video to play from there · Long-press to move or remove</string>
+    <string name="pl_move_up">Move up</string>
+    <string name="pl_move_down">Move down</string>
+    <string name="pl_remove">Remove from playlist</string>
+    <string name="pl_empty_toast">This playlist is empty</string>
+    <string name="pl_add_to">Add to playlist</string>
+    <string name="pl_new_item">＋  New playlist…</string>
+    <string name="pl_open_video_first">Open a YouTube video first, then tap ＋ to add it.</string>
+    <string name="pl_finished">Playlist finished</string>
+    <string name="add_to_playlist">Add to playlist</string>
+    <string name="ok">OK</string>
+    <string name="cancel">Cancel</string>
+    <string name="queue_status">%1$s  ·  %2$d / %3$d</string>
+</resources>

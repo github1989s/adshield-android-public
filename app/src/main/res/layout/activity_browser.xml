@@ -1,0 +1,90 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent" android:layout_height="match_parent"
+    android:background="@color/bg">
+
+    <LinearLayout
+        android:layout_width="match_parent" android:layout_height="match_parent"
+        android:orientation="vertical">
+
+        <LinearLayout
+            android:layout_width="match_parent" android:layout_height="56dp"
+            android:gravity="center_vertical" android:orientation="horizontal"
+            android:paddingStart="8dp" android:paddingEnd="8dp">
+
+            <ImageButton
+                android:id="@+id/btn_home"
+                android:layout_width="44dp" android:layout_height="44dp"
+                android:background="?android:attr/selectableItemBackgroundBorderless"
+                android:contentDescription="Home" android:src="@drawable/ic_home" />
+
+            <EditText
+                android:id="@+id/address"
+                android:layout_width="0dp" android:layout_height="40dp" android:layout_weight="1"
+                android:layout_marginStart="4dp" android:layout_marginEnd="4dp"
+                android:background="@drawable/address_bg" android:hint="Search or type website"
+                android:imeOptions="actionGo" android:inputType="textUri"
+                android:paddingStart="14dp" android:paddingEnd="14dp" android:selectAllOnFocus="true"
+                android:singleLine="true" android:textColor="@color/text"
+                android:textColorHint="@color/muted" android:textSize="14sp" />
+
+            <TextView
+                android:id="@+id/counter"
+                android:layout_width="wrap_content" android:layout_height="28dp"
+                android:minWidth="28dp" android:background="@drawable/counter_bg"
+                android:gravity="center" android:paddingStart="8dp" android:paddingEnd="8dp"
+                android:text="0" android:textColor="#FFFFFF" android:textSize="12sp"
+                android:textStyle="bold" android:contentDescription="Ads blocked on this screen" />
+
+            <ImageButton
+                android:id="@+id/btn_add_pl"
+                android:layout_width="44dp" android:layout_height="44dp"
+                android:background="?android:attr/selectableItemBackgroundBorderless"
+                android:contentDescription="@string/add_to_playlist" android:src="@drawable/ic_add"
+                android:visibility="gone" />
+
+            <ImageButton
+                android:id="@+id/btn_reload"
+                android:layout_width="44dp" android:layout_height="44dp"
+                android:background="?android:attr/selectableItemBackgroundBorderless"
+                android:contentDescription="Reload" android:src="@drawable/ic_reload" />
+        </LinearLayout>
+
+        <LinearLayout
+            android:id="@+id/queue_bar"
+            android:layout_width="match_parent" android:layout_height="44dp"
+            android:background="@color/green" android:gravity="center_vertical"
+            android:orientation="horizontal" android:visibility="gone">
+            <ImageButton
+                android:id="@+id/q_prev"
+                android:layout_width="48dp" android:layout_height="44dp"
+                android:background="?android:attr/selectableItemBackgroundBorderless"
+                android:contentDescription="Previous video" android:src="@drawable/ic_prev" />
+            <TextView
+                android:id="@+id/q_text"
+                android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1"
+                android:ellipsize="end" android:gravity="center" android:singleLine="true"
+                android:textColor="#FFFFFF" android:textSize="13sp" android:textStyle="bold" />
+            <ImageButton
+                android:id="@+id/q_next"
+                android:layout_width="48dp" android:layout_height="44dp"
+                android:background="?android:attr/selectableItemBackgroundBorderless"
+                android:contentDescription="Next video" android:src="@drawable/ic_next" />
+        </LinearLayout>
+
+        <ProgressBar
+            android:id="@+id/progress"
+            style="@android:style/Widget.Material.ProgressBar.Horizontal"
+            android:layout_width="match_parent" android:layout_height="3dp"
+            android:max="100" android:progressTint="@color/green" android:visibility="gone" />
+
+        <com.adshield.app.BackgroundWebView
+            android:id="@+id/web"
+            android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1" />
+    </LinearLayout>
+
+    <FrameLayout
+        android:id="@+id/fullscreen"
+        android:layout_width="match_parent" android:layout_height="match_parent"
+        android:background="#000000" android:visibility="gone" />
+</FrameLayout>

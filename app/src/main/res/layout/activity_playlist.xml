@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent" android:layout_height="match_parent"
+    android:orientation="vertical" android:padding="16dp">
+
+    <TextView
+        android:id="@+id/title"
+        android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:textColor="@color/text" android:textSize="22sp" android:textStyle="bold" />
+
+    <LinearLayout
+        android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:layout_marginTop="16dp" android:orientation="horizontal">
+        <Button
+            android:id="@+id/btn_play"
+            android:layout_width="0dp" android:layout_height="52dp" android:layout_weight="1"
+            android:layout_marginEnd="6dp" android:background="@drawable/btn_on"
+            android:text="@string/pl_play_all" android:textAllCaps="false" android:textColor="#FFFFFF"
+            android:textSize="16sp" android:textStyle="bold" android:stateListAnimator="@null" />
+        <Button
+            android:id="@+id/btn_shuffle"
+            android:layout_width="0dp" android:layout_height="52dp" android:layout_weight="1"
+            android:layout_marginStart="6dp" android:background="@drawable/btn_secondary"
+            android:text="@string/pl_shuffle" android:textAllCaps="false" android:textColor="@color/green"
+            android:textSize="16sp" android:textStyle="bold" android:stateListAnimator="@null" />
+    </LinearLayout>
+
+    <Button
+        android:id="@+id/btn_add"
+        android:layout_width="match_parent" android:layout_height="48dp"
+        android:layout_marginTop="10dp" android:background="@drawable/btn_secondary"
+        android:text="@string/pl_add_link_button" android:textAllCaps="false" android:textColor="@color/blue"
+        android:textSize="14sp" android:stateListAnimator="@null" />
+
+    <TextView
+        android:id="@+id/empty"
+        android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:layout_marginTop="24dp" android:gravity="center" android:lineSpacingExtra="4dp"
+        android:text="@string/pl_videos_none" android:textColor="@color/muted" android:textSize="14sp" />
+
+    <ListView
+        android:id="@+id/list"
+        android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1"
+        android:layout_marginTop="12dp" android:background="@drawable/card"
+        android:divider="@color/bg" android:dividerHeight="1dp" />
+
+    <TextView
+        android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:layout_marginTop="8dp" android:gravity="center"
+        android:text="@string/pl_hint_video" android:textColor="@color/muted" android:textSize="12sp" />
+</LinearLayout>

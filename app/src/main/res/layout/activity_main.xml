@@ -1,0 +1,136 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent" android:layout_height="match_parent"
+    android:fillViewport="true">
+
+    <LinearLayout
+        android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:orientation="vertical" android:padding="20dp" android:gravity="center_horizontal">
+
+        <TextView
+            android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:text="@string/app_name" android:textColor="@color/text"
+            android:textSize="22sp" android:textStyle="bold" />
+
+        <FrameLayout
+            android:id="@+id/shield"
+            android:layout_width="150dp" android:layout_height="150dp"
+            android:layout_marginTop="28dp"
+            android:background="@drawable/circle_off">
+            <ImageView
+                android:layout_width="84dp" android:layout_height="84dp"
+                android:layout_gravity="center" android:src="@drawable/ic_shield"
+                android:contentDescription="@null" />
+        </FrameLayout>
+
+        <TextView
+            android:id="@+id/status"
+            android:layout_width="wrap_content" android:layout_height="wrap_content"
+            android:layout_marginTop="20dp" android:text="@string/status_off"
+            android:textColor="@color/text" android:textSize="26sp" android:textStyle="bold" />
+
+        <TextView
+            android:id="@+id/sub"
+            android:layout_width="wrap_content" android:layout_height="wrap_content"
+            android:layout_marginTop="6dp" android:gravity="center"
+            android:text="@string/sub_off" android:textColor="@color/muted" android:textSize="15sp" />
+
+        <Button
+            android:id="@+id/toggle"
+            android:layout_width="match_parent" android:layout_height="56dp"
+            android:layout_marginTop="24dp" android:background="@drawable/btn_on"
+            android:text="@string/turn_on" android:textColor="#FFFFFF"
+            android:textSize="18sp" android:textStyle="bold" android:stateListAnimator="@null" />
+
+        <LinearLayout
+            android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:layout_marginTop="20dp" android:orientation="horizontal">
+
+            <LinearLayout
+                android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1"
+                android:layout_marginEnd="6dp" android:background="@drawable/card"
+                android:orientation="vertical" android:padding="16dp">
+                <TextView android:id="@+id/blocked"
+                    android:layout_width="wrap_content" android:layout_height="wrap_content"
+                    android:text="0" android:textColor="@color/green" android:textSize="28sp" android:textStyle="bold" />
+                <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                    android:text="@string/blocked_label" android:textColor="@color/muted" android:textSize="13sp" />
+            </LinearLayout>
+
+            <LinearLayout
+                android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1"
+                android:layout_marginStart="6dp" android:background="@drawable/card"
+                android:orientation="vertical" android:padding="16dp">
+                <TextView android:id="@+id/total"
+                    android:layout_width="wrap_content" android:layout_height="wrap_content"
+                    android:text="0" android:textColor="@color/text" android:textSize="28sp" android:textStyle="bold" />
+                <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                    android:text="@string/total_label" android:textColor="@color/muted" android:textSize="13sp" />
+            </LinearLayout>
+        </LinearLayout>
+
+        <TextView
+            android:id="@+id/list_size"
+            android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:layout_marginTop="10dp" android:gravity="center"
+            android:textColor="@color/muted" android:textSize="12sp" />
+
+        <Button android:id="@+id/browser"
+            android:layout_width="match_parent" android:layout_height="52dp"
+            android:layout_marginTop="16dp" android:background="@drawable/btn_secondary"
+            android:text="@string/browser" android:textAllCaps="false"
+            android:textColor="@color/green" android:textSize="16sp" android:textStyle="bold"
+            android:stateListAnimator="@null" />
+
+        <Button android:id="@+id/playlists"
+            android:layout_width="match_parent" android:layout_height="52dp"
+            android:layout_marginTop="10dp" android:background="@drawable/btn_secondary"
+            android:text="@string/playlists_button" android:textAllCaps="false"
+            android:textColor="@color/text" android:textSize="16sp" android:textStyle="bold"
+            android:stateListAnimator="@null" />
+
+        <Switch
+            android:id="@+id/autoplay_switch"
+            android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:layout_marginTop="10dp" android:background="@drawable/card"
+            android:minHeight="52dp" android:paddingStart="16dp" android:paddingEnd="16dp"
+            android:text="@string/autoplay_switch" android:textColor="@color/text"
+            android:textSize="15sp" />
+
+        <Button android:id="@+id/youtube"
+            android:layout_width="match_parent" android:layout_height="52dp"
+            android:layout_marginTop="10dp" android:background="@drawable/btn_secondary"
+            android:text="@string/youtube" android:textAllCaps="false"
+            android:textColor="@color/red" android:textSize="16sp" android:textStyle="bold"
+            android:stateListAnimator="@null" />
+
+        <LinearLayout
+            android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:layout_marginTop="10dp" android:orientation="horizontal">
+            <Button android:id="@+id/update"
+                android:layout_width="0dp" android:layout_height="48dp" android:layout_weight="1"
+                android:layout_marginEnd="6dp" android:background="@drawable/btn_secondary"
+                android:text="@string/update" android:textAllCaps="false"
+                android:textColor="@color/blue" android:textSize="14sp" android:stateListAnimator="@null" />
+            <Button android:id="@+id/help"
+                android:layout_width="0dp" android:layout_height="48dp" android:layout_weight="1"
+                android:layout_marginStart="6dp" android:background="@drawable/btn_secondary"
+                android:text="@string/help" android:textAllCaps="false"
+                android:textColor="@color/blue" android:textSize="14sp" android:stateListAnimator="@null" />
+        </LinearLayout>
+
+        <LinearLayout
+            android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:layout_marginTop="16dp" android:background="@drawable/card"
+            android:orientation="vertical" android:padding="16dp">
+            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                android:text="@string/recent_title" android:textColor="@color/text"
+                android:textSize="15sp" android:textStyle="bold" />
+            <TextView android:id="@+id/recent"
+                android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:layout_marginTop="8dp" android:fontFamily="monospace"
+                android:lineSpacingExtra="4dp" android:text="@string/recent_empty"
+                android:textColor="@color/muted" android:textSize="13sp" />
+        </LinearLayout>
+    </LinearLayout>
+</ScrollView>
