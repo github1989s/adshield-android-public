@@ -5,7 +5,7 @@ Everything runs on the phone: no accounts, no servers, no tracking.
 
 ## Download
 
-**[⬇ AdShield-v1.7.apk](releases/AdShield-v1.7.apk)** (Android 9 or newer)
+**[⬇ AdShield-v1.8.apk](releases/AdShield-v1.8.apk)** (Android 9 or newer, phones and Android TV)
 
 1. Open the link on your phone and tap **Download** (the ⋯ menu → Download, or "View raw").
 2. Open the downloaded file and tap **Install**. Allow "install unknown apps" if asked.
@@ -13,6 +13,18 @@ Everything runs on the phone: no accounts, no servers, no tracking.
    app is not from the Play Store).
 
 Older versions stay in the [`releases/`](releases/) folder.
+
+### Android TV (Airtel Xstream box / stick and other Android TV devices)
+
+1. On the TV, install **Downloader** from the Play Store.
+2. Settings → Device Preferences → Security & restrictions → **Unknown sources** → allow
+   **Downloader**.
+3. In Downloader, enter the direct APK link (the "raw" link of the file in `releases/`)
+   and install. AdShield appears on the home screen with its green banner.
+
+Ad blocking works on the TV the same way as on a phone. For YouTube on the TV, the
+TV-friendly open-source app [SmartTube](https://github.com/yuliskov/SmartTube) is easier to use
+with a remote than AdShield's browser.
 
 ## Features
 

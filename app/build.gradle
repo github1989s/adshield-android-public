@@ -8,8 +8,8 @@ android {
         applicationId 'com.adshield.app'
         minSdk 28          // Android 9
         targetSdk 34
-        versionCode 8
-        versionName '1.7'
+        versionCode 9
+        versionName '1.8'
     }
 
     // The release signing key is NOT in this repository (it is public).
